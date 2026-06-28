@@ -1,0 +1,11 @@
+[project]
+name = "agent-tool-permission-diff"
+version = "0.1.0"
+description = "Compare AI agent tool permission manifests and flag newly dangerous capabilities."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "maxi-maxima"}]
+
+[project.scripts]
+agent-tool-permission-diff = "agent_tool_permission_diff.__main__:main"
