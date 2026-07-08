@@ -24,11 +24,14 @@ No runtime dependencies are required beyond Python's standard library.
 
 ```bash
 python -m agent_tool_permission_diff examples/old.json examples/new.json || true
+python -m agent_tool_permission_diff examples/old.json examples/new.json --summary || true
 ```
+
+Use `--summary` when CI needs compact JSON counts for changed tools, new/removed tools, and newly introduced risky permissions.
 
 ## Example Output
 
-Run the command above against files in `examples/` to see deterministic output suitable for demos, issue reports, and CI logs.
+Run the commands above against files in `examples/` to see deterministic output suitable for demos, issue reports, and CI logs.
 
 ## Self Check
 

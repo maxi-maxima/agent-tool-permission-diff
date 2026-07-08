@@ -30,14 +30,28 @@ def render(rows):
         lines.append(f"| {row['tool']} | {row['status']} | {', '.join(row['added']) or '-'} | {', '.join(row['removed']) or '-'} | {', '.join(row['risky_added']) or '-'} |")
     return "\n".join(lines) + "\n"
 
+def summarize(rows):
+    risky_permissions = sorted({permission for row in rows for permission in row["risky_added"]})
+    return {
+        "changed_tools": len(rows),
+        "new_tools": sum(1 for row in rows if row["status"] == "new"),
+        "removed_tools": sum(1 for row in rows if row["status"] == "removed"),
+        "tools_with_risky_additions": sum(1 for row in rows if row["risky_added"]),
+        "risky_permissions_added": risky_permissions,
+    }
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Diff AI agent tool permission manifests")
     parser.add_argument("old")
     parser.add_argument("new")
     parser.add_argument("--json", action="store_true")
+    parser.add_argument("--summary", action="store_true", help="output machine-readable aggregate counts")
     args = parser.parse_args(argv)
     rows = diff(load(args.old), load(args.new))
-    print(json.dumps(rows, indent=2) if args.json else render(rows), end="")
+    if args.summary:
+        print(json.dumps(summarize(rows), indent=2), end="\n")
+    else:
+        print(json.dumps(rows, indent=2) if args.json else render(rows), end="")
     return 2 if any(r["risky_added"] for r in rows) else 0
 
 if __name__ == "__main__":
